@@ -1,0 +1,83 @@
+/* ROC modern design tokens. Every rule in style.css reads these. */
+:root {
+  /* colour: deep blue ramp, white, soft grey; red is a small accent only */
+  --color-primary-900: #061a3a;
+  --color-primary-700: #0b2a5b;
+  --color-primary-500: #1d4fb8;
+  --color-primary-300: #7fa3e6;
+  --color-primary-100: #dce6f7;
+  --color-primary-50:  #eef3fb;
+  --color-secondary:   #d0121b;
+  --color-bg:          #f4f6fa;
+  --color-surface:     #ffffff;
+  --color-line:        #e3e8f0;
+  --color-ink:         #0e1726;
+  --color-ink-muted:   #4a5568;
+  --color-on-primary:  #ffffff;
+  --color-on-primary-muted: rgb(255 255 255 / .78);
+  --color-on-primary-line:  rgb(255 255 255 / .14);
+  --color-on-primary-fill:  rgb(255 255 255 / .07);
+  --color-dot:         rgb(255 255 255 / .16);
+  --color-glow:        rgb(29 79 184 / .14);
+  --color-rim:         rgb(29 79 184 / .55);
+  --color-error:       #c81e1e;
+  --color-success:     #12805c;
+  --color-focus:       #2f6fe0;
+  --color-scrim:       rgb(6 26 58 / .55);
+
+  /* type: one system family, contrast by size and weight */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  --text-display: 700 clamp(30px, 7.6vw, 60px) / 1.06 var(--font);
+  --text-h2: 700 clamp(26px, 5.4vw, 40px) / 1.12 var(--font);
+  --text-h3: 650 clamp(17px, 2.2vw, 20px) / 1.3 var(--font);
+  --text-lead: 400 clamp(16px, 2.1vw, 19px) / 1.55 var(--font);
+  --text-body: 400 16px / 1.55 var(--font);
+  --text-small: 400 14px / 1.45 var(--font);
+  --text-caption: 600 12px / 1.3 var(--font);
+  --text-stat: 750 clamp(36px, 8vw, 56px) / 1 var(--font);
+  --tracking-display: -0.025em;
+  --tracking-caps: 0.12em;
+
+  /* spacing */
+  --space-2: 2px; --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --space-64: 64px; --space-80: 80px; --space-96: 96px; --space-128: 128px;
+  --section-y: clamp(56px, 8vw, 96px);
+
+  /* sizes */
+  --control-s: 40px; --control-m: 48px; --control-l: 54px;
+  --header-h: 64px;
+  --logo-mark: 36px;
+  --uni-logo: 52px;
+  --marquee-logo: 34px; --marquee-logo-w: 120px; --uni-logo-w: 150px;
+  --dot-gap: 16px;
+  --container: 1180px;
+  --measure: 34em;
+  --measure-h: 15em; --measure-hero: 12.5em;
+  --border: 2px;
+
+  /* shape */
+  --radius-s: 12px; --radius-m: 20px; --radius-l: 28px; --radius-xl: 40px; --radius-full: 999px;
+  --shadow-1: 0 1px 2px rgb(14 23 38 / .05), 0 10px 30px -12px rgb(14 23 38 / .14);
+  --shadow-2: 0 2px 4px rgb(14 23 38 / .06), 0 24px 48px -20px rgb(11 42 91 / .32);
+  --blur-glass: 14px;
+
+  /* motion: one language */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-count: cubic-bezier(.33, 1, .68, 1);
+  --dur-fast: 160ms; --dur-base: 420ms; --dur-slow: 800ms; --dur-draw: 3200ms; --dur-marquee: 60s;
+  --stagger: 70ms;
+  --rise: 14px;
+  --blur-in: 8px;
+
+  /* font sizes for UI text outside the type roles */
+  --fs-micro: 11px; --fs-label: 12px; --fs-err: 13px; --fs-ui: 14px; --fs-btn: 15px; --fs-input: 16px; --fs-logo: 17px; --fs-modal: 22px;
+  --fs-stat-word: clamp(18px, 2.4vw, 22px);
+  --tracking-eyebrow: 0.04em; --tracking-h3: -0.01em;
+  --mask: #000;
+  --offscreen: -9999px; --modal-w: 520px; --glow-r: 240px; --rim-r: 160px;
+  --dur-pulse: 2.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-draw: 0ms; --stagger: 0ms; --rise: 0px; --blur-in: 0px; }
+}
