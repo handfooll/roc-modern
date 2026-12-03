@@ -178,7 +178,7 @@
         form.reset(); form.hidden = false; $('.ok', box).hidden = true; status.hidden = true;
         $$('.fld', form).forEach(function (f) { f.classList.remove('bad'); var e = $('.err', f); if (e) e.textContent = ''; });
         var sel = form.direction, picked = $('.picked', box);
-        picked.textContent = dir ? (dir.indexOf(':') > 0 && dir.indexOf(':') < 6 ? dir : form.getAttribute('data-picked') + dir) : '';
+        picked.textContent = dir ? (/^[^:：]{1,5}[:：]/.test(dir) ? dir : form.getAttribute('data-picked') + dir) : '';
         sel.closest('.fld').hidden = !!dir;
         var lab = $('label[data-default]', form);
         lab.textContent = (label || lab.getAttribute('data-default')) + ' *';

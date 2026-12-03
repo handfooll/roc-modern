@@ -22,7 +22,9 @@ const arrow = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable
 // BlurText port: one span per word, index drives the stagger
 const words = s => esc(s).split(/ (?![^<]*>)/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 
-export function page(t, unis) {
+export function page(t, unis, { partners = [], base = '', alt = null, site = '' } = {}) {
+  const zh = t.lang !== 'ru', b = base;
+  const langLink = alt ? `<a class="lang" href="${escRaw(alt.href)}" hreflang="${escRaw(alt.lang)}" lang="${escRaw(alt.lang)}" aria-label="${escRaw(alt.title)}">${escRaw(alt.label)}</a>` : '';
   esc = t.lang === 'ru' ? s => escRaw(glue(s)) : escRaw;
   const ui = t.lang === 'ru'
     ? { skip: 'К содержанию', nav: 'Разделы', menu: 'Меню', unis: 'вуз|вуза|вузов', shown: 'Показано', strip: 'Вузы-партнёры', step: 'Шаг', top: 'Флагман' }
@@ -35,17 +37,17 @@ export function page(t, unis) {
     `<button type="button" class="chip" data-${group}="${escRaw(k)}" aria-pressed="${k === 'all'}">${esc(label)}<span class="n">${n}</span></button>`;
   const uniCard = u => {
     const place = u.place || u.city.map(c => cityName[c]).join(', ');
-    const dir = t.uni_dir_prefix + (u.short ? `${u.short} (${u.ru})` : u.ru);
+    const dir = t.uni_dir_prefix + (zh && u.zh ? u.zh : u.short ? `${u.short} (${u.ru})` : u.ru);
     return `<li class="uni" data-city="${escRaw(u.city.join(' '))}" data-profile="${escRaw(u.profile || '')}"${u.top ? ' data-top' : ''}>
-<div class="uni-head"><div class="ulogo"><img src="img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" loading="lazy" decoding="async" alt=""></div>${u.top ? `<span class="badge">${ui.top}</span>` : ''}</div>
-${u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="en" lang="en">${escRaw(u.en)}</p>` : `<h3>${esc(u.ru)}</h3>`}
-<p class="meta">${esc(place)}${u.profile ? ' · ' + esc(profName[u.profile]) : ''}</p>${u.note ? `\n<p class="meta">${esc(u.note)}</p>` : ''}
+<div class="uni-head"><div class="ulogo"><img src="${b}img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" loading="lazy" decoding="async" alt=""></div>${u.top ? `<span class="badge">${ui.top}</span>` : ''}</div>
+${zh && u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="en" lang="en">${escRaw(u.en)}</p>` : `<h3>${esc(u.ru)}</h3>`}
+<p class="meta">${esc(place)}${u.profile ? ' · ' + esc(profName[u.profile]) : ''}</p>${(zh ? u.note_zh : u.note) ? `\n<p class="meta">${esc(zh ? u.note_zh : u.note)}</p>` : ''}
 <button type="button" class="link" data-open="${escRaw(dir)}">${esc(t.uni_cta)}${arrow}</button>
 </li>`;
   };
   const partnerBtn = cls => `<button type="button" class="${cls}" data-open="${escRaw(t.partner_dir)}" data-label="${escRaw(t.partner_contact)}">${esc(t.partner_dir)}</button>`;
   const dirOptions = t.programs.map(p => `<option>${escRaw(p.dir)}</option>`).join('');
-  const logoRow = unis.map(u => `<li><img src="img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" loading="lazy" decoding="async" alt=""></li>`).join('');
+  const logoRow = unis.map(u => `<li><img src="${b}img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" loading="lazy" decoding="async" alt=""></li>`).join('');
   const isNum = s => /^\d+$/.test(s);
 
   return `<!doctype html>
@@ -57,19 +59,24 @@ ${u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="en" lang="en">${escRa
 <meta name="description" content="${escRaw(t.description)}">
 <meta name="theme-color" content="#0b2a5b">
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="icon" href="${b}favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="${b}apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escRaw(t.title)}">
+<meta property="og:description" content="${escRaw(t.description)}">
+<meta property="og:image" content="${site ? escRaw(site) : b}og.png">${alt ? `\n<link rel="alternate" hreflang="${escRaw(alt.lang)}" href="${escRaw(alt.href)}">` : ''}
+<link rel="stylesheet" href="${b}tokens.css">
+<link rel="stylesheet" href="${b}style.css">
+<script src="${b}app.js" defer></script>
 </head>
 <body>
 <div class="scroller" id="scroller">
 <a class="skip" href="#main">${ui.skip}</a>
 <header class="bar" id="bar">
 <div class="wrap bar-in">
-<a class="logo" href="#about" aria-label="俄罗斯教育中心 ${escRaw(t.brand_en)}"><img class="mark" src="img/r.webp" width="65" height="74" alt=""><span class="words"><b>俄罗斯教育中心</b><span>${escRaw(t.brand_en)}</span></span></a>
+<a class="logo" href="#about" aria-label="俄罗斯教育中心 ${escRaw(t.brand_en)}"><img class="mark" src="${b}img/r.webp" width="65" height="74" alt=""><span class="words"><b>俄罗斯教育中心</b><span>${escRaw(t.brand_en)}</span></span></a>
 <nav class="nav" aria-label="${ui.nav}">${t.nav.map(([h, l]) => h === 'partner' ? partnerBtn('navlink') : `<a class="navlink" href="${escRaw(h)}">${esc(l)}</a>`).join('')}</nav>
-<button type="button" class="btn sm" data-open="">${esc(t.cta_header)}</button>
+${langLink}<button type="button" class="btn sm" data-open="">${esc(t.cta_header)}</button>
 </div>
 </header>
 
@@ -78,7 +85,7 @@ ${u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="en" lang="en">${escRa
 <div class="dots" aria-hidden="true"></div>
 <div class="wrap hero-in">
 <div class="hero-copy">
-<p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>${esc(t.brand_sub)}<span class="zh"> · <span lang="zh-CN">俄罗斯教育中心</span></span></span></p>
+<p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span>${zh ? `俄罗斯教育中心 · <span lang="en">${escRaw(t.brand_en)}</span>` : `${esc(t.brand_sub)}<span class="zh"> · <span lang="zh-CN">俄罗斯教育中心</span></span>`}</span></p>
 <h1 class="blur-text">${words(t.hero_h1)}</h1>
 <p class="hero-lead">${esc(t.hero_sub)}</p>
 <div class="hero-cta">
@@ -147,10 +154,17 @@ ${t.tabs.map(tab => `<div class="panel" role="tabpanel" id="panel-${escRaw(tab.i
 </div>
 </section>
 
-<section class="sec contact" id="contact" aria-labelledby="form-h">
+${partners.length && t.partners_h ? `<section class="sec partners" id="partners" aria-labelledby="partners-h">
+<div class="wrap">
+<div class="sec-head rv"><p class="kicker">05</p><h2 id="partners-h">${esc(t.partners_h)}</h2></div>
+<ul class="plogos">${partners.map((p, i) => `<li class="plogo spot rv" style="--i:${i}"><img src="${b}img/partners/${escRaw(encodeURIComponent(p.file))}" alt="${escRaw(p.name)}" title="${escRaw(p.name)}" loading="lazy" decoding="async"></li>`).join('')}</ul>
+</div>
+</section>
+
+` : ''}<section class="sec contact" id="contact" aria-labelledby="form-h">
 <div class="wrap contact-in">
 <div class="contact-copy rv">
-<p class="kicker">05</p>
+<p class="kicker">${partners.length && t.partners_h ? '06' : '05'}</p>
 <h2 id="form-h">${esc(t.form_h)}</h2>
 <p class="fsub">${esc(t.form_sub)}</p>
 <ul class="assure">${t.why.slice(1).map(w => `<li>${check}<span>${esc(w)}</span></li>`).join('')}</ul>
@@ -173,7 +187,7 @@ ${t.tabs.map(tab => `<div class="panel" role="tabpanel" id="panel-${escRaw(tab.i
 
 <footer class="foot">
 <div class="wrap foot-in">
-<p class="logo"><img class="mark" src="img/r.webp" width="65" height="74" alt=""><span class="words"><b>俄罗斯教育中心</b><span>${escRaw(t.brand_en)}</span></span></p>
+<p class="logo"><img class="mark" src="${b}img/r.webp" width="65" height="74" alt=""><span class="words"><b>俄罗斯教育中心</b><span>${escRaw(t.brand_en)}</span></span></p>
 <div class="foot-meta">
 <p>${partnerBtn('footlink')}</p>
 <p>${esc(t.company)}</p>
