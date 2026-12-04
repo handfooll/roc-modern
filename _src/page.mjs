@@ -47,7 +47,7 @@ ${zh && u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="en" lang="en">$
   };
   const partnerBtn = cls => `<button type="button" class="${cls}" data-open="${escRaw(t.partner_dir)}" data-label="${escRaw(t.partner_contact)}">${esc(t.partner_dir)}</button>`;
   const dirOptions = t.programs.map(p => `<option>${escRaw(p.dir)}</option>`).join('');
-  const logoRow = unis.map(u => `<li><img src="${b}img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" loading="lazy" decoding="async" alt=""></li>`).join('');
+  const logoRow = unis.map(u => `<li><img src="${b}img/${escRaw(u.logo)}.webp" width="${+u.lw / 2}" height="${+u.lh / 2}" decoding="async" alt=""></li>`).join('');
   const isNum = s => /^\d+$/.test(s);
 
   return `<!doctype html>
