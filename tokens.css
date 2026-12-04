@@ -45,7 +45,7 @@
   --section-y: clamp(56px, 8vw, 96px);
 
   /* sizes */
-  --control-s: 40px; --control-m: 48px; --control-l: 54px;
+  --control-s: 44px; --control-m: 48px; --control-l: 54px;
   --header-h: 64px;
   --logo-mark: 36px;
   --uni-logo: 56px; --uni-well: 96px;
@@ -65,8 +65,8 @@
   /* motion: one language */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-count: cubic-bezier(.33, 1, .68, 1);
-  --dur-fast: 160ms; --dur-base: 420ms; --dur-slow: 800ms; --dur-draw: 3200ms; --dur-marquee: 60s;
-  --stagger: 70ms;
+  --dur-fast: 160ms; --dur-ui: 240ms; --dur-base: 420ms; --dur-slow: 800ms; --dur-draw: 3200ms; --dur-marquee: 60s;
+  --stagger: 70ms; --stagger-max: 8;
   --rise: 14px;
   --blur-in: 8px;
 
@@ -79,5 +79,5 @@
   --dur-pulse: 2.4s;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-draw: 0ms; --stagger: 0ms; --rise: 0px; --blur-in: 0px; }
+  :root { --dur-fast: 0ms; --dur-ui: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-draw: 0ms; --stagger: 0ms; --rise: 0px; --blur-in: 0px; }
 }

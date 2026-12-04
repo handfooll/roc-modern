@@ -97,24 +97,39 @@
     var forms = result.getAttribute('data-unis').split('|'), n = shown % 100, n1 = n % 10;
     var word = forms[n > 10 && n < 20 ? 2 : n1 === 1 ? 0 : n1 > 1 && n1 < 5 ? 1 : 2] || forms[0];
     result.textContent = result.getAttribute('data-shown') + ': ' + (visible < shown ? visible + ' / ' + shown : visible) + ' ' + word;
-    list.classList.remove('swap'); void list.offsetWidth; list.classList.add('swap');
+    if (!vt) { list.classList.remove('swap'); void list.offsetWidth; list.classList.add('swap'); }
     empty.hidden = shown > 0;
+  }
+  /* view transitions where supported: cards that stay glide to their new place, the rest fade */
+  var vt = !still && typeof document.startViewTransition === 'function';
+  if (vt) {
+    $$('.uni', list).forEach(function (li, i) { li.style.viewTransitionName = 'uni-' + i; });
+    // named cards paint above the page during a transition: name the fixed bars so they stay on top
+    bar.style.viewTransitionName = 'bar'; sticky.style.viewTransitionName = 'cta';
+  }
+  function filterTo(fn) {
+    if (!vt) return fn();
+    document.startViewTransition(fn).ready.catch(function () {}); // a quick second tap skips the first animation; its update still runs
   }
   ['city', 'profile'].forEach(function (group) {
     $$('.chip[data-' + group + ']').forEach(function (b) {
       b.addEventListener('click', function () {
-        state[group] = b.getAttribute('data-' + group);
-        $$('.chip[data-' + group + ']').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        applyFilter();
+        filterTo(function () {
+          state[group] = b.getAttribute('data-' + group);
+          $$('.chip[data-' + group + ']').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          applyFilter();
+        });
       });
     });
   });
   more.addEventListener('click', function () {
-    var open = more.getAttribute('aria-expanded') !== 'true';
-    more.setAttribute('aria-expanded', String(open));
-    more.textContent = more.getAttribute(open ? 'data-less' : 'data-more');
-    applyFilter();
-    if (!open) $('#universities').scrollIntoView();
+    filterTo(function () {
+      var open = more.getAttribute('aria-expanded') !== 'true'; // read here: a quick second tap must see the first one
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = more.getAttribute(open ? 'data-less' : 'data-more');
+      applyFilter();
+      if (!open) $('#universities').scrollIntoView();
+    });
   });
   applyFilter();
 
