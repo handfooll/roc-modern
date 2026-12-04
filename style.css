@@ -220,18 +220,20 @@ h2{font:var(--text-h2);letter-spacing:var(--tracking-display);max-width:var(--me
 .foot-in{display:grid;gap:var(--space-24)}
 .foot-meta{display:flex;flex-direction:column;gap:var(--space-8);font:var(--text-small);color:var(--color-on-primary-muted)}
 /* language switch */
-.lang{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:38px;padding:0 var(--space-12);border:1.5px solid currentColor;border-radius:999px;color:inherit;font:var(--text-small);font-weight:600;letter-spacing:.04em;text-decoration:none;opacity:.85;transition:opacity var(--dur-base)}
+.lang{position:relative;margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:var(--control-s);min-height:var(--lang-h);padding:0 var(--space-12);border:var(--border-thin) solid currentColor;border-radius:var(--radius-full);color:inherit;font:var(--text-small);font-weight:600;letter-spacing:var(--tracking-eyebrow);text-decoration:none;opacity:.85;transition:opacity var(--dur-ui)}
+/* the pill stays small, the tap area is a full control height */
+.lang::after{content:"";position:absolute;inset:calc((var(--control-s) - 100%) / -2) 0}
 .lang:hover{opacity:1}
 .lang+.btn{margin-left:0}
 /* Chinese partners: logos only, the cards fill the row */
 .plogos{list-style:none;padding:0;margin:var(--space-32) 0 0;display:grid;gap:var(--space-16)}
 @media(min-width:760px){.plogos{grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-24)}}
 /* small phones: the language switch takes room, keep the logo text whole */
-@media(max-width:430px){html[lang=ru] .bar .btn.sm{padding:0 var(--space-12);font-size:13px}.logo .words>b{white-space:nowrap}.lang{min-width:36px;min-height:34px;padding:0 var(--space-8);font-size:12px}.bar-in{gap:var(--space-8)}.logo .words>span{font-size:9px;letter-spacing:0}}
-.plogo{position:relative;display:flex;align-items:center;justify-content:center;height:128px;padding:var(--space-24) var(--space-32);border-radius:var(--radius-m);background:var(--color-surface);box-shadow:var(--shadow-1);transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
-.plogo img{max-height:60px;max-width:min(80%,240px);width:auto;height:auto;object-fit:contain}
-@media(min-width:760px){.plogo{height:160px;padding:var(--space-32) var(--space-40)}.plogo img{max-height:72px;max-width:min(100%,280px)}}
-@media(hover:hover){.plogo:hover{transform:translateY(-3px)}}
+@media(max-width:430px){html[lang=ru] .bar .btn.sm{padding:0 var(--space-12);font-size:var(--fs-btn-s)}.logo .words>b{white-space:nowrap}.lang{min-width:var(--lang-w-s);min-height:var(--lang-h-s);padding:0 var(--space-8);font-size:var(--fs-label)}.bar-in{gap:var(--space-8)}.logo .words>span{font-size:var(--fs-nano);letter-spacing:0}}
+.plogo{position:relative;display:flex;align-items:center;justify-content:center;height:var(--space-128);padding:var(--space-24) var(--space-32);border-radius:var(--radius-m);background:var(--color-surface);box-shadow:var(--shadow-1);transition:transform var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out)}
+.plogo img{max-height:var(--plogo-img-h);max-width:min(80%,var(--plogo-img-w));width:auto;height:auto;object-fit:contain}
+@media(min-width:760px){.plogo{height:calc(var(--space-128) + var(--space-32));padding:var(--space-32) var(--space-40)}.plogo img{max-height:var(--plogo-img-h-l);max-width:min(100%,var(--plogo-img-w-l))}}
+@media(hover:hover){.plogo:hover{transform:translateY(calc(var(--space-4) * -1))}}
 .footlink,.navlink{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:none}
 .footlink{color:var(--color-on-primary);font-weight:650;min-height:var(--control-s);text-decoration:underline;text-underline-offset:var(--space-4)}
 

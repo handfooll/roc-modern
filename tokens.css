@@ -54,7 +54,7 @@
   --container: 1180px;
   --measure: 34em;
   --measure-h: 15em; --measure-hero: 12.5em;
-  --border: 2px;
+  --border: 2px; --border-thin: 1.5px;
 
   /* shape */
   --radius-s: 12px; --radius-m: 20px; --radius-l: 28px; --radius-xl: 40px; --radius-full: 999px;
@@ -77,6 +77,10 @@
   --mask: #000;
   --offscreen: -9999px; --modal-w: 520px; --glow-r: 240px; --rim-r: 160px;
   --dur-pulse: 2.4s;
+  /* language switch, partner logos */
+  --lang-h: 38px; --lang-h-s: 34px; --lang-w-s: 36px;
+  --fs-btn-s: 13px; --fs-nano: 9px;
+  --plogo-img-h: 60px; --plogo-img-w: 240px; --plogo-img-h-l: 72px; --plogo-img-w-l: 280px;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur-ui: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-draw: 0ms; --stagger: 0ms; --rise: 0px; --blur-in: 0px; }
